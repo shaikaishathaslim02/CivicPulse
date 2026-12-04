@@ -1,0 +1,36 @@
+services:
+  - type: web
+    name: civicpulse
+    runtime: docker
+    plan: free
+    envVars:
+      - key: DEBUG
+        value: false
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DB_ENGINE
+        value: postgres
+      - key: DB_NAME
+        fromDatabase:
+          name: civicpulse-db
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: civicpulse-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: civicpulse-db
+          property: password
+      - key: DB_HOST
+        fromDatabase:
+          name: civicpulse-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: civicpulse-db
+          property: port
+
+databases:
+  - name: civicpulse-db
+    plan: free
