@@ -23,4 +23,4 @@ def frontend(request, path=""):
     index_file = settings.BASE_DIR.parent / "frontend" / "dist" / "index.html"
     return FileResponse(index_file.open("rb"), content_type="text/html")
 
-urlpatterns += [re_path(r"^(?!api/|admin/).*", frontend)]
+urlpatterns += [re_path(r"^(?!api/|admin/|assets/|static/|media/).*", frontend)]
